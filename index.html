@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TherapyPulse — Therapy &amp; Behavior Observation Log</title>
+  <meta name="description" content="Private, browser-only log for Speech, OT, PT, ABA sessions, sensory triggers, and home progress summaries." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="TherapyPulse" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #f4f6fa; color: #0f172a; }
+    @media (max-width: 640px) { input, select, textarea { font-size: 16px !important; } }
+    @media print { .no-print { display: none !important; } body { background: #fff !important; } }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0f172a] text-white border-b border-slate-800 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCAEAAQADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7+ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiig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" alt="TherapyPulse Logo" class="w-11 h-11 rounded-xl object-cover bg-white p-0.5 shrink-0" />
+        <div>
+          <div class="flex items-center gap-2"><h1 class="font-extrabold text-lg sm:text-xl">TherapyPulse</h1><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-300 border border-teal-500/30">Special Needs</span></div>
+          <p class="text-xs text-slate-300">Therapy Session, Sensory &amp; Home Observation Log</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="loadDemo()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Demo</button>
+        <button type="button" onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs cursor-pointer"><i data-lucide="download" class="w-3.5 h-3.5"></i> Save File</button>
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 text-xs cursor-pointer"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Load File<input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" /></label>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs cursor-pointer"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / PDF</button>
+        <button type="button" onclick="openResetModal()" class="inline-flex items-center px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-300 border border-slate-700 text-xs cursor-pointer" title="Reset"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="bg-amber-50 border-b border-amber-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-start gap-2.5">
+      <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+      <p class="text-xs text-amber-950"><strong>Observation Log Only — Not Medical Advice:</strong> TherapyPulse helps parents record session notes, wins, and triggers to share with their care or IEP team. It does not provide clinical evaluation or medical advice. All logs stay locally in your browser.</p>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4 no-print">
+      <h2 class="font-bold text-base text-slate-900 flex items-center gap-2"><i data-lucide="plus-circle" class="w-4 h-4 text-teal-600"></i> Log Observation or Session</h2>
+      <form onsubmit="addEntry(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Date</label><input id="e-date" type="date" required class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600" /></div>
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Category</label>
+            <select id="e-cat" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600">
+              <option>Speech Therapy</option><option>Occupational Therapy</option><option>Physical Therapy</option><option>ABA / Behavioral</option><option>Home / Sensory</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Regulation / Mood</label>
+            <select id="e-mood" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600">
+              <option>Calm / Engaged</option><option>Mixed / Needed Breaks</option><option>Overwhelmed / Triggered</option>
+            </select>
+          </div>
+          <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Trigger / Context (Optional)</label><input id="e-trigger" type="text" placeholder="e.g., Transition, noise" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600" /></div>
+        </div>
+        <div><label class="block text-[11px] font-semibold text-slate-600 mb-1">Wins, Notes &amp; Home Practice</label><textarea id="e-notes" rows="3" required placeholder="What went well, strategies used, or homework for this week..." class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-teal-600"></textarea></div>
+        <button type="submit" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-xs sm:text-sm cursor-pointer">Add Log Entry</button>
+      </form>
+    </section>
+
+    <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-bold text-base text-slate-900">Progress &amp; Observation Summary</h2>
+          <p class="text-xs text-slate-500" id="summary-line">0 entries logged</p>
+        </div>
+        <select id="filter-cat" onchange="renderEntries()" class="no-print rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-semibold outline-none">
+          <option value="All">All Categories</option><option>Speech Therapy</option><option>Occupational Therapy</option><option>Physical Therapy</option><option>ABA / Behavioral</option><option>Home / Sensory</option>
+        </select>
+      </div>
+      <div id="entries-list" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-200/80 border-t border-slate-300/80 py-4 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+      <p><strong class="text-slate-800">Disclaimer &amp; Privacy:</strong> Not medical advice. All observations stay locally in your browser.</p>
+      <span class="text-[11px] text-slate-500 font-medium">TherapyPulse</span>
+    </div>
+  </footer>
+
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200">
+      <h3 class="font-bold text-base text-slate-900">Clear All Logs?</h3>
+      <p class="text-xs text-slate-600 mt-1.5">This deletes all TherapyPulse entries saved in this browser.</p>
+      <div class="flex justify-end gap-2 mt-4">
+        <button type="button" onclick="closeResetModal()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">Cancel</button>
+        <button type="button" onclick="confirmReset()" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-semibold cursor-pointer">Reset</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg no-print"></div>
+
+  <script>
+    const STORAGE_KEY = 'therapypulse_v1';
+    let entries = [];
+    function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) entries = JSON.parse(r) || []; } catch (e) {} }
+    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch (e) {} }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add('hidden'), 2400); }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function addEntry(e) {
+      e.preventDefault();
+      entries.unshift({
+        id: 'tp_' + Date.now(),
+        date: document.getElementById('e-date').value,
+        cat: document.getElementById('e-cat').value,
+        mood: document.getElementById('e-mood').value,
+        trigger: document.getElementById('e-trigger').value.trim(),
+        notes: document.getElementById('e-notes').value.trim()
+      });
+      document.getElementById('e-trigger').value = '';
+      document.getElementById('e-notes').value = '';
+      saveState(); renderEntries(); showToast('Logged entry');
+    }
+    function deleteEntry(id) { entries = entries.filter(x => x.id !== id); saveState(); renderEntries(); }
+    function renderEntries() {
+      const f = document.getElementById('filter-cat').value;
+      const list = entries.filter(x => f === 'All' || x.cat === f);
+      document.getElementById('summary-line').textContent = `${list.length} shown (${entries.length} total entries)`;
+      const el = document.getElementById('entries-list');
+      if (!list.length) { el.innerHTML = '<div class="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">No entries yet. Log a therapy session or click Demo.</div>'; return; }
+      el.innerHTML = list.map(x => {
+        const moodCls = x.mood.startsWith('Calm') ? 'bg-emerald-100 text-emerald-800' : x.mood.startsWith('Mixed') ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+        return `<div class="p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-bold text-slate-900">${esc(x.date)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-800">${esc(x.cat)}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${moodCls}">${esc(x.mood)}</span>
+            </div>
+            <button type="button" onclick="deleteEntry('${x.id}')" class="no-print text-slate-400 hover:text-rose-600 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </div>
+          ${x.trigger ? `<div class="text-[11px] text-slate-500"><strong>Trigger/Context:</strong> ${esc(x.trigger)}</div>` : ''}
+          <p class="text-xs sm:text-sm text-slate-700">${esc(x.notes)}</p>
+        </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+    function loadDemo() {
+      entries = [
+        { id: 'd1', date: '2026-12-08', cat: 'Speech Therapy', mood: 'Calm / Engaged', trigger: 'Visual choice board', notes: 'Used 4-word requests independently 6 times during snack play. Practice "I want + color" at home.' },
+        { id: 'd2', date: '2026-12-06', cat: 'Occupational Therapy', mood: 'Mixed / Needed Breaks', trigger: 'Fine motor cutting task', notes: 'Needed 2-min sensory swing break halfway through; completed 3 shapes after deep pressure squeezes.' },
+        { id: 'd3', date: '2026-12-04', cat: 'Home / Sensory', mood: 'Overwhelmed / Triggered', trigger: 'Grocery store PA speaker', notes: 'Covered ears; calmed within 4 minutes using headphones and favorite train book.' }
+      ];
+      saveState(); renderEntries(); showToast('Loaded sample TherapyPulse logs');
+    }
+    function exportJSON() {
+      const b = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'therapypulse_logs.json'; a.click(); URL.revokeObjectURL(a.href);
+    }
+    function importJSON(evt) {
+      const f = evt.target.files && evt.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { entries = JSON.parse(r.result) || []; saveState(); renderEntries(); showToast('Restored logs'); } catch (e) { showToast('Invalid JSON'); } };
+      r.readAsText(f); evt.target.value = '';
+    }
+    function openResetModal() { const m = document.getElementById('reset-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeResetModal() { const m = document.getElementById('reset-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function confirmReset() { entries = []; saveState(); closeResetModal(); renderEntries(); showToast('Cleared logs'); }
+    document.getElementById('e-date').value = new Date().toISOString().slice(0, 10);
+    loadState(); renderEntries();
+  </script>
+</body>
+</html>
